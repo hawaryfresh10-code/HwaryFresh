@@ -985,6 +985,7 @@ const hasSavedPrice=e=>e&&e.price!==undefined&&e.price!==null&&String(e.price).t
 const effectiveOperationPrice=(s,e)=>{
  if(hasSavedPrice(e))return e.price;
  if(s.id==='jal'){const p=jalScheduledPrice(e.type,e.date);if(p!==null)return p;}
+ if(s.id==='khar'){const period=matchingPeriod((db.kharPricePeriods||[]).filter(x=>x&&x.type===e.type),e.date);if(period&&period.price!==''&&period.price!==undefined)return Number(period.price);}
  if(s.id==='sales'){const p=salesScheduledPrice(e.type,e.grade,e.date);if(p!==null)return p;}
  if(s.id==='buy'){const p=purchaseScheduledPrice(e.type,e.date,e.grade);if(p!==null)return p;}
  if(s.id==='nawala'){const p=nawalaScheduledPrice(e.type,e.date);if(p!==null)return p;}
