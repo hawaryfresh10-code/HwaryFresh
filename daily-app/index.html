@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#081321"><meta name="description" content="تسجيل الحركات اليومية ومزامنتها مع دفتر الحسابات">
+<meta name="theme-color" content="#071a35"><meta name="description" content="تسجيل الحركات اليومية ومزامنتها مع دفتر الحسابات">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>دفتر حساب | تسجيل اليوم</title>
 <style>
@@ -107,7 +107,16 @@ label{display:block;font-size:13px;color:#c3d5de;margin:12px 0 6px}input,select,
 #reportTables .report-table th{background:#fff0c8;color:#111}
 #reportTables .report-table tfoot td{background:#ffdf82;color:#111;font-weight:800}
 #reportTables .empty-report{display:none}
-</style></head>
+</style><style id="hawary-daily-blue-gold-theme">
+:root{color-scheme:dark;--bg:#071a35;--panel:#0d2b50;--panel2:#123b68;--line:#31577d;--mint:#e1b84f;--txt:#f7f5ec;--muted:#c2cddd;--red:#ff9389;--gold:#f0c96a}
+body{background:radial-gradient(circle at 90% 0%,#174b82 0,transparent 42%),var(--bg);color:var(--txt)}
+button,.btn{accent-color:var(--gold)}
+.btn:not(.secondary):not(.danger),button.primary{background:linear-gradient(135deg,#174d83,#0d2b50);border-color:var(--gold)}
+.pill,.brand-badge{border-color:var(--gold)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-shadow:0 0 0 2px #e1b84f30}
+.daily-head-brand b{background:#0b3154!important;border:1px solid #d8ad49;color:#f7e4a7}
+</style>
+</head>
 <body><main>
 <header class="top"><div><div class="brand">📒 دفتر حساب</div><div class="sub">التسجيل اليومي السريع</div></div><div style="display:flex;align-items:center;gap:7px"><button type="button" class="install-btn" id="installBtn">⬇ تثبيت التطبيق</button><span class="pill" id="syncPill">غير متصل</span></div></header>
 <section class="card" id="authCard"><h2>تسجيل الدخول</h2><p class="hint">استخدم البريد الإلكتروني وكلمة المرور المسجلين في مشروع هواري.</p><label for="dailyEmail">البريد الإلكتروني</label><input id="dailyEmail" type="email" autocomplete="username" placeholder="البريد الإلكتروني"><label for="dailyPassword">كلمة المرور</label><input id="dailyPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور"><button class="btn" id="login">تسجيل الدخول</button><div class="status" id="authStatus">جارٍ تجهيز تسجيل الدخول…</div></section>
