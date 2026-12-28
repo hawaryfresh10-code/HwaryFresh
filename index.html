@@ -2070,7 +2070,7 @@ const stopSync=()=>{if(stopWatch){clearInterval(stopWatch);stopWatch=null}clearT
 const readLocalBook=k=>{try{const x=localStorage.getItem(k);if(!x)return null;const v=JSON.parse(x);return v&&typeof v==='object'?v:null}catch(_){return null}};
 const readLocalDirty=k=>{try{return localStorage.getItem(k+':dirty')==='1'}catch(_){return false}};
 window.persistLocalBook=(d,dirty=true)=>{if(!localBookKey||!isAuthorized||isReadOnly)return;try{localStorage.setItem(localBookKey,JSON.stringify(d||emptyBook()));localDirty=!!dirty;localStorage.setItem(localBookKey+':dirty',dirty?'1':'0');if(!navigator.onLine)sst('off')}catch(e){console.error('Local backup:',e)}};
-window.firebaseLogin=async()=>{try{status('جارٍ فتح حسابات Google…');const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await signInWithRedirect(auth,provider)}catch(e){console.error('Google sign-in:',e);status(authMessage(e))}};
+window.firebaseLogin=async()=>{try{status('جارٍ فتح حسابات Google…');sessionStorage.setItem('hawary_google_redirect_pending','1');const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await signInWithRedirect(auth,provider)}catch(e){sessionStorage.removeItem('hawary_google_redirect_pending');console.error('Google sign-in:',e);status('تعذر بدء تسجيل الدخول: '+authMessage(e))}};
 function authMessage(e){const map={'auth/unauthorized-domain':'هذا النطاق غير مضاف إلى النطاقات المصرح بها في Firebase.','auth/operation-not-allowed':'فعّل تسجيل الدخول باستخدام Google من Firebase Authentication.','auth/network-request-failed':'تعذر الاتصال بالإنترنت.','auth/account-exists-with-different-credential':'هذا البريد مسجل بطريقة دخول أخرى. يلزم ربط حساب Google بالحساب القديم أولًا.','auth/popup-blocked':'المتصفح منع فتح تسجيل الدخول. أعد المحاولة.','auth/invalid-credential':'تعذر التحقق من حساب Google.'};return map[e?.code]||e?.message||'حدث خطأ أثناء تسجيل الدخول.'}
 window.googleLogin=()=>window.firebaseLogin();
 window.googleLogout=()=>window.firebaseLogout();
@@ -2085,11 +2085,11 @@ window.revokeViewerAccountCloud=async email=>{if(!isAuthorized||isReadOnly||!cur
 window.addEventListener('online',()=>{if(isAuthorized&&!isReadOnly&&localDirty){status('عاد الاتصال. جارٍ مزامنة التعديلات…');window.firebaseSave()}});
 window.addEventListener('offline',()=>{if(isAuthorized)sst('off')});
 try{
- const app=initializeApp(firebaseConfig);auth=getAuth(app);firestore=getFirestore(app);await setPersistence(auth,browserLocalPersistence);try{await getRedirectResult(auth)}catch(e){console.error('Google redirect result:',e);status(authMessage(e))}
+ const app=initializeApp(firebaseConfig);auth=getAuth(app);firestore=getFirestore(app);await setPersistence(auth,browserLocalPersistence);let redirectFailure=null;const redirectWasPending=sessionStorage.getItem('hawary_google_redirect_pending')==='1';sessionStorage.removeItem('hawary_google_redirect_pending');try{const redirectResult=await getRedirectResult(auth);if(redirectWasPending&&!redirectResult&&!auth.currentUser){status('لم يكتمل تسجيل الدخول من Google. أعد المحاولة، وإذا تكرر الأمر أرسل لنا صورة الشاشة.')}}catch(e){redirectFailure=e;console.error('Google redirect result:',e);status('فشل تأكيد حساب Google: '+authMessage(e))}
  const rejectUser=async(m)=>{stopSync();currentUid=null;currentOwnerUid=null;db=emptyBook();R();lockSite(m);try{await signOut(auth)}catch(e){console.error('sign out:',e)}};
  onAuthStateChanged(auth,async u=>{
   const gen=++authGeneration;stopSync();currentUid=null;currentOwnerUid=null;isAuthorized=false;db=emptyBook();R();lockSite('جارٍ التحقق من الحساب…');
-  if(!u){buttons(null);sst('off');lockSite('سجّل الدخول باستخدام حساب Google للمتابعة.');return}
+  if(!u){buttons(null);sst('off');lockSite(redirectFailure?('فشل تسجيل الدخول من Google: '+authMessage(redirectFailure)):(redirectWasPending?'لم يرجع Google تأكيد تسجيل الدخول. جرّب مرة أخرى.':'سجّل الدخول باستخدام حساب Google للمتابعة.'));return}
   const email=(u.email||'').toLowerCase().trim();if(!u.emailVerified){await rejectUser('يجب تأكيد البريد الإلكتروني من الرسالة التي أرسلناها قبل الدخول.');return}
   currentUid=u.uid;localBookKey='hawary-firestore-v1:'+u.uid;localDirty=readLocalDirty(localBookKey);isReadOnly=false;
   try{
