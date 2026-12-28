@@ -6,3 +6,9 @@ compatibility_date = "2026-12-28"
 binding = "DB"
 database_name = "hawary-accounting"
 database_id = "f829e085-bdab-46a6-aa0a-c00badd9e41a"
+
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
