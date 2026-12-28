@@ -57,7 +57,7 @@ async function authenticate(request) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("origin") || "*";
-    if (request.method === "OPTIONS") return response({}, 204, origin);
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { "access-control-allow-origin": origin, "access-control-allow-methods": "GET, PUT, OPTIONS", "access-control-allow-headers": "Authorization, Content-Type", "vary": "Origin" } });
     try {
       if (!env.DB) return response({ error: "قاعدة D1 غير مربوطة بالـ Worker" }, 503, origin);
       const user = await authenticate(request);
