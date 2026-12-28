@@ -1,4 +1,4 @@
-name: Deploy Hawary Accounting Worker
+name: Deploy Hawary Accounting App and API
 
 on:
   push:
@@ -7,6 +7,11 @@ on:
     paths:
       - "cloudflare-worker/**"
       - ".github/workflows/deploy-hawary-worker.yml"
+      - "index.html"
+      - "manifest.webmanifest"
+      - "service-worker.js"
+      - "icons/**"
+      - "daily-app/**"
   workflow_dispatch:
 
 jobs:
@@ -21,6 +26,14 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Prepare website assets
+        working-directory: cloudflare-worker
+        run: |
+          mkdir -p public
+          cp ../index.html ../manifest.webmanifest ../service-worker.js public/
+          cp -R ../icons public/icons
+          cp -R ../daily-app public/daily-app
+
       - name: Install Wrangler
         run: npm install --global wrangler
 
@@ -31,7 +44,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: wrangler d1 execute hawary-accounting --remote --file=./schema.sql
 
-      - name: Deploy Worker
+      - name: Deploy website and API to Cloudflare Workers
         working-directory: cloudflare-worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
