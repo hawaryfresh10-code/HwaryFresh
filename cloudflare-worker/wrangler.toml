@@ -5,4 +5,4 @@ compatibility_date = "2026-12-28"
 [[d1_databases]]
 binding = "DB"
 database_name = "hawary-accounting"
-database_id = "REPLACE_WITH_REAL_D1_DATABASE_ID"
+database_id = "f829e085-bdab-46a6-aa0a-c00badd9e41a"
