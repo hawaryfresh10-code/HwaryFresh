@@ -2057,7 +2057,7 @@ window.googleLogout=()=>window.firebaseLogout&&window.firebaseLogout();
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 const firebaseConfig={apiKey:'AIzaSyDHLmLZGqSloGIkHtofYuAqdX_AdzZW6jA',authDomain:'sina-pure.firebaseapp.com',projectId:'sina-pure',messagingSenderId:'33166435438',appId:'1:33166435438:web:bc8cc2cfe88776fa85727f',measurementId:'G-K22JYXERS7'};
-const API='https://sina-pure-api-2026.sinapurefoods.workers.dev';
+const API='https://hawary-accounting-api.mahehoud012.workers.dev';
 const ALLOWED_EMAILS=new Set(['hawaryfresh10@gmail.com']);
 let auth,stopWatch=null,saveTimer=null,localBookKey=null,localDirty=false,applyingRemote=false,currentUid=null,currentOwnerUid=null,authGeneration=0,lastUser=null,isAuthorized=false,isReadOnly=false,lastRemoteUpdatedAt=0;
 const emptyBook=()=>({d:{},pr:{}});
@@ -2094,13 +2094,13 @@ try{
    // D1 is the only cloud data store. Existing Firestore/local data is intentionally not migrated.
    const first=await api('/api/account');if(gen!==authGeneration||auth.currentUser?.uid!==uid)return;
    if(!['owner','viewer'].includes(first.role))throw Error('هذا الحساب غير مصرح له.');
-   isReadOnly=first.role==='viewer';currentOwnerUid=isReadOnly?null:uid;localBookKey='sina-pure-offline-v1:'+(isReadOnly?'viewer:'+email:uid);localDirty=readLocalDirty(localBookKey);
+   isReadOnly=first.role==='viewer';currentOwnerUid=isReadOnly?null:uid;localBookKey='sina-pure-offline-v2:'+(isReadOnly?'viewer:'+email:uid);localDirty=readLocalDirty(localBookKey);
    if(first.data&&typeof first.data==='object'){db=first.data;lastRemoteUpdatedAt=Number(first.updatedAt||Date.now())}
    else{if(isReadOnly)throw Error('لا يوجد دفتر مرتبط بحساب العرض.');db=emptyBook();await api('/api/account',{method:'PUT',body:{data:db}});lastRemoteUpdatedAt=Date.now()}
    if(gen!==authGeneration||auth.currentUser?.uid!==uid)return;R();isAuthorized=true;window.persistLocalBook(db,false);buttons(u);unlockSite(u);sst('ok');status((isReadOnly?'دخول عرض وطباعة: ':'تم تسجيل الدخول والمزامنة مع Cloudflare D1: ')+email);
    stopWatch=setInterval(async()=>{if(gen!==authGeneration||auth.currentUser?.uid!==uid||!isAuthorized||!navigator.onLine)return;try{const latest=await api('/api/account');if(gen!==authGeneration||auth.currentUser?.uid!==uid)return;if(isReadOnly&&latest.role!=='viewer')throw Error('تم إلغاء صلاحية حساب العرض.');if(latest.role==='viewer')isReadOnly=true;const stamp=Number(latest.updatedAt||0);if(stamp>lastRemoteUpdatedAt&&!localDirty&&latest.data&&typeof latest.data==='object'){applyingRemote=true;try{window.setKhrData(latest.data);window.persistLocalBook(latest.data,false);lastRemoteUpdatedAt=stamp}finally{applyingRemote=false}sst('ok')}}catch(e){console.warn('D1 polling:',e);if(isReadOnly&&gen===authGeneration){stopSync();await rejectUser(u,'تم إلغاء صلاحية حساب العرض أو تعذر التحقق منها.')}else if(gen===authGeneration){sst('er');status('تعذر الاتصال بقاعدة بيانات Cloudflare D1: '+e.message)}}},15000);
    if(localDirty&&navigator.onLine&&!isReadOnly)window.firebaseSave();
-  }catch(e){console.error('D1 account sync:',e);if(gen===authGeneration){const key='sina-pure-offline-v1:'+uid,copy=readLocalBook(key);if(copy&&ALLOWED_EMAILS.has(email)){localBookKey=key;db=copy;R();isAuthorized=true;isReadOnly=false;currentOwnerUid=uid;localDirty=readLocalDirty(key);buttons(u);unlockSite(u);sst('off');status('أنت تعمل على النسخة المحفوظة على الجهاز. ستتم المزامنة عند عودة الاتصال.')}else if(!navigator.onLine){db=emptyBook();R();lockSite('لا توجد نسخة محفوظة على هذا الجهاز بعد. اتصل بالإنترنت مرة واحدة لفتح دفتر الحسابات.');sst('off')}else{await rejectUser(u,'تعذر تحميل دفتر الحسابات من Cloudflare D1: '+e.message);sst('er')}}}
+  }catch(e){console.error('D1 account sync:',e);if(gen===authGeneration){const key='sina-pure-offline-v2:'+uid,copy=readLocalBook(key);if(copy&&ALLOWED_EMAILS.has(email)){localBookKey=key;db=copy;R();isAuthorized=true;isReadOnly=false;currentOwnerUid=uid;localDirty=readLocalDirty(key);buttons(u);unlockSite(u);sst('off');status('أنت تعمل على النسخة المحفوظة على الجهاز. ستتم المزامنة عند عودة الاتصال.')}else if(!navigator.onLine){db=emptyBook();R();lockSite('لا توجد نسخة محفوظة على هذا الجهاز بعد. اتصل بالإنترنت مرة واحدة لفتح دفتر الحسابات.');sst('off')}else{await rejectUser(u,'تعذر تحميل دفتر الحسابات من Cloudflare D1: '+e.message);sst('er')}}}
  });
 }catch(e){console.error('Authentication initialization:',e);sst('er');lockSite('خطأ في تهيئة تسجيل الدخول: '+(e.code||e.message))}
 </script>
