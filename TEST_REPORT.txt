@@ -1,28 +1,31 @@
-Sina Pure Foods V26 — change and verification report
+Hawary Firebase branch — static review report
+Date: 2026-12-28
 
-SOURCE REVIEW
-- Confirmed the repository default branch is main.
-- Reviewed the current index.html, shared styles, home renderer, chart function, PWA manifest, and service worker before making the update.
-- Confirmed chart() is called only from home(); no chart is rendered in customer, supplier, sales, purchase, expense, pricing, settings, or other sections.
-
-V26 CHANGES
-- Added a shared dark navy visual layer with emerald/turquoise accents and restrained champagne/orange highlights.
-- Refined navigation, cards, metric tiles, forms, buttons, tables, dialogs, profiles, and responsive layouts.
-- Updated the browser theme color and PWA theme/background colors to #081321.
-- Updated the service-worker cache key to sina-pure-foods-shell-v26.
-- Kept changes to the application renderer and business logic out of scope; the V26 index.html change is CSS and theme metadata only.
+CHANGES REVIEWED
+- Main accounting app index.html now initializes Firebase project hawary-a4a5b.
+- Main app uses Firebase Authentication Email/Password and requires verified email.
+- Main app reads/writes users/{uid}/account/main in Cloud Firestore.
+- Viewer access links use viewerAccess/{email}; Firestore rules already scope owner writes and linked-viewer reads.
+- Daily ledger app now uses the same Firebase project and the owner's account document.
+- Main and daily PWA cache versions were bumped to avoid stale app-shell files.
+- Main branch was not modified; all changes are isolated on hawary-firebase.
 
 STATIC CHECKS
-- Confirmed the V26 CSS marker exists in index.html.
-- Confirmed the home renderer still contains the sole chart() call.
-- Confirmed the service-worker cache key and PWA theme colors match V26.
-- Confirmed Firebase configuration, Firestore rules, and data-handling scripts were not edited in this change set.
+- Confirmed the main and daily app entry files no longer contain the Sina Firebase project ID or the old Cloudflare Worker API URL.
+- Confirmed Google sign-in provider imports and calls were removed from the main and daily entry files.
+- Compared main...hawary-firebase: branch is 10 commits ahead and 0 behind; six files changed.
 
-NOT TESTED HERE
-- No real browser visual regression test on Android/desktop.
-- No live Google sign-in, Firestore read/write, viewer permission, cross-device synchronization, or print workflow test.
-- GitHub Pages deployment completion must be checked after merge.
+NOT TESTED
+- No live browser test or Firebase Auth sign-in was performed.
+- No Firestore read/write or viewer permission test was performed against the live project.
+- Firestore rules have not been published to project hawary-a4a5b from this branch.
+- The deployed site origin / Firebase Authorized Domains have not yet been confirmed.
+- No production deployment was performed.
 
-IMPORTANT
-- This is a presentation-focused change. Do not interpret the static checks as proof that all production workflows have been tested.
-- No stored data or Firebase security rules were modified.
+DATA MIGRATION
+- Existing Cloudflare D1 data was not deleted or migrated.
+- New Firestore starts independently; export the old ledger and import it into the new app before switching users to the new deployment.
+
+STATUS
+- Implementation work is staged on the isolated hawary-firebase branch.
+- Do not merge or deploy as production until the remaining setup and live tests pass.
