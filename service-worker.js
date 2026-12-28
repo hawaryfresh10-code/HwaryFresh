@@ -1,10 +1,10 @@
-const CACHE = 'sina-pure-foods-shell-v91';
+const CACHE = 'hawary-accounting-shell-v92';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png?v=72', './icons/icon-512.png?v=71', './icons/icon-512-maskable.png?v=71'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('hawary-accounting-shell-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   const req = event.request;
