@@ -212,6 +212,23 @@ button:focus-visible{outline:2px solid #22d3ee!important;outline-offset:3px!impo
  .toast{background:#173b2d!important;color:#eff8f1!important;border:1px solid #b68b3c!important}
  #login{background:#0b261c!important;color:#eff8f1!important}
  ::selection{background:#258354!important;color:#fff!important}
+ /* Unify every dashboard tile in the emerald-and-gold palette */
+ .home-grid .home-tile,
+ .home-grid .home-tile:nth-child(n),
+ .home-grid .home-tile:nth-child(6n+1),
+ .home-grid .home-tile:nth-child(6n+2),
+ .home-grid .home-tile:nth-child(6n+3),
+ .home-grid .home-tile:nth-child(6n+4),
+ .home-grid .home-tile:nth-child(6n+5),
+ .home-grid .home-tile:nth-child(6n){
+   background:linear-gradient(145deg,#20583d 0%,#123a2a 58%,#0d2b20 100%)!important;
+   color:#f3f8ee!important;
+   border:1.5px solid #b99a50!important;
+   box-shadow:0 8px 20px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.06)!important;
+ }
+ .home-grid .home-tile:active{background:linear-gradient(145deg,#2a704b,#17452f)!important}
+ .home-grid .home-tile span{filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+
 }
 @media print{html,body{background:#fff!important;color:#000!important}}
 </style>
