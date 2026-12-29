@@ -4,7 +4,7 @@
  * Data: one JSON ledger per authorized Firebase UID, shared by main and daily apps.
  */
 const ALLOWED_EMAIL = "hawaryfresh10@gmail.com";
-const PROJECT_ID = "sina-pure";
+const PROJECT_ID = "hawary-a4a5b";
 const CERT_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 let certCache = { keys: null, expires: 0 };
 
@@ -63,8 +63,8 @@ export default {
       const user = await authenticate(request);
       const url = new URL(request.url);
       if (url.pathname === "/api/account" && request.method === "GET") {
-        const row = await env.DB.prepare("SELECT data_json, updated_at FROM account_books WHERE uid = ?").bind(user.uid).first();
-        return response(row ? { role: "owner", data: JSON.parse(row.data_json), updatedAt: row.updated_at } : { role: "owner", data: null, updatedAt: 0 }, 200, origin);
+        const row = await env.DB.prepare("SELECT data, updated_at FROM account_books WHERE uid = ?").bind(user.uid).first();
+        return response(row ? { role: "owner", data: JSON.parse(row.data), updatedAt: row.updated_at } : { role: "owner", data: null, updatedAt: 0 }, 200, origin);
       }
       if (url.pathname === "/api/account" && request.method === "PUT") {
         const body = await request.json();
@@ -72,9 +72,9 @@ export default {
         const serialized = JSON.stringify(body.data);
         if (serialized.length > 8_000_000) return response({ error: "حجم الدفتر أكبر من الحد المسموح" }, 413, origin);
         const stamp = new Date().toISOString();
-        await env.DB.prepare(`INSERT INTO account_books (uid, email, data_json, updated_at)
+        await env.DB.prepare(`INSERT INTO account_books (uid, email, data, updated_at)
           VALUES (?, ?, ?, ?)
-          ON CONFLICT(uid) DO UPDATE SET email=excluded.email, data_json=excluded.data_json, updated_at=excluded.updated_at`)
+          ON CONFLICT(uid) DO UPDATE SET email=excluded.email, data=excluded.data, updated_at=excluded.updated_at`)
           .bind(user.uid, user.email, serialized, stamp).run();
         return response({ ok: true, role: "owner", updatedAt: stamp }, 200, origin);
       }
