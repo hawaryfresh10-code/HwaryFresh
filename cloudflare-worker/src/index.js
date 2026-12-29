@@ -59,9 +59,17 @@ export default {
     const origin = request.headers.get("origin") || "*";
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { "access-control-allow-origin": origin, "access-control-allow-methods": "GET, PUT, OPTIONS", "access-control-allow-headers": "Authorization, Content-Type", "vary": "Origin" } });
     try {
-      if (!env.DB) return response({ error: "قاعدة D1 غير مربوطة بالـ Worker" }, 503, origin);
-      const user = await authenticate(request);
       const url = new URL(request.url);
+      if (!env.DB) return response({ error: "قاعدة D1 غير مربوطة بالـ Worker" }, 503, origin);
+      if (url.pathname === "/health" && request.method === "GET") {
+        try {
+          await env.DB.prepare("SELECT 1 AS ok").first();
+          return response({ ok: true, service: "hawary-accounting-api", database: "connected" }, 200, origin);
+        } catch (error) {
+          return response({ ok: false, service: "hawary-accounting-api", database: "error", detail: error.message }, 503, origin);
+        }
+      }
+      const user = await authenticate(request);
       if (url.pathname === "/api/account" && request.method === "GET") {
         const row = await env.DB.prepare("SELECT data, updated_at FROM account_books WHERE uid = ?").bind(user.uid).first();
         return response(row ? { role: "owner", data: JSON.parse(row.data), updatedAt: row.updated_at } : { role: "owner", data: null, updatedAt: 0 }, 200, origin);
