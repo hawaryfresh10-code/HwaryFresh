@@ -1009,6 +1009,26 @@ input:focus,select:focus,textarea:focus{outline:2px solid #22d3ee!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#09051f;--c:#17113b;--t:#f5f1ff;--m:#b9afd8;--b:#49317f;--r:#ff718e}}
 :root[data-theme=dark]{--bg:#09051f;--c:#17113b;--t:#f5f1ff;--m:#b9afd8;--b:#49317f;--r:#ff718e}
 @media(prefers-reduced-motion:reduce){.top::after{animation:none!important}}
+
+/* Complete main-ledger coverage: tables, secondary panels, filters and controls */
+#main, main, .content, .workspace{color:var(--t)!important}
+section,.panel,.box,.section,.report,.summary,.toolbar,.filters,.table-wrap,.ledger-table-wrap{
+ background-color:#17113b!important;color:#f5f1ff!important;border-color:#49317f!important
+}
+table{background:#17113b!important;color:#f5f1ff!important;border-color:#49317f!important}
+th,thead th{background:#302064!important;color:#fff!important;border-color:#59428f!important}
+td,tbody td{color:#f5f1ff!important;border-color:#493a70!important}
+tbody tr:nth-child(even){background:#211849!important}
+tbody tr:hover{background:#30205f!important}
+button:not(.btn),[role=button]{border-color:#59428f!important}
+input::placeholder,textarea::placeholder{color:#9386b8!important;opacity:1!important}
+option{background:#17113b!important;color:#f5f1ff!important}
+a{color:#8de8f5}
+hr{border-color:#49317f!important}
+.badge,.tag,.pill,.chip{background:#33245e!important;color:#e8dcff!important;border-color:#6545a5!important}
+.tab,.tabs button{background:#211448!important;color:#d8cff4!important;border-color:#49317f!important}
+.tab.active,.tabs button.active,.tab.on{background:#7541e8!important;color:#fff!important}
+details,details>summary{background:#17113b!important;color:#f5f1ff!important;border-color:#49317f!important}
 </style>
 </head><body>
 <div id="authGate"><div class="auth-card"><img id="authLogo" alt="دفتر محاسبة الهواري"><h1>دفتر محاسبة الهواري</h1><p>دفتر الحسابات خاص بالشركة. سجّل الدخول باستخدام أحد حسابات Google المعتمدة للوصول إلى بيانات حسابك.</p><button class="auth-action" id="gateLogin" onclick="googleLogin()">الدخول باستخدام Google</button><div class="auth-status" id="gateStatus">جارٍ الاتصال بخدمة تسجيل الدخول…</div></div></div>
