@@ -1,8 +1,10 @@
-const CACHE = 'hawary-accounting-shell-v93';
+const CACHE = 'hawary-accounting-shell-v94';
 const CORE = [
   './',
   './index.html',
   './manifest.webmanifest',
+  'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js',
+  'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js',
   './icons/icon-192.png?v=72',
   './icons/icon-512.png?v=71',
   './icons/icon-512-maskable.png?v=71'
