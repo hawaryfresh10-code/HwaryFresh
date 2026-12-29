@@ -2090,7 +2090,7 @@ try{
    buttons(null);sst('off');
    // A device that completed an authorized online login may reopen its own cached book offline.
    let trusted=null;try{trusted=JSON.parse(localStorage.getItem('hawary-offline-trust-v1')||'null')}catch(_){}
-   if(!navigator.onLine&&trusted&&ALLOWED_EMAILS.has(String(trusted.email||'').toLowerCase())&&trusted.uid){
+   if(trusted&&ALLOWED_EMAILS.has(String(trusted.email||'').toLowerCase())&&trusted.uid){
     const key='sina-pure-offline-v1:'+trusted.uid,cached=readLocalBook(key);
     if(cached){offlineTrustedSession=true;currentUid=trusted.uid;currentOwnerUid=trusted.uid;localBookKey=key;localDirty=readLocalDirty(key);db=cached;R();isAuthorized=true;isReadOnly=false;const localUser={uid:trusted.uid,email:trusted.email};buttons(localUser);unlockSite(localUser);sst('off');status('تم فتح الدفتر من النسخة المحلية بعد التحقق السابق على هذا الجهاز. ستتم المزامنة عند عودة الإنترنت.');return}
    }
