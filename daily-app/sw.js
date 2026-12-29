@@ -1,9 +1,11 @@
-const CACHE='daily-ledger-shell-v79';
+const CACHE='daily-ledger-shell-v80';
 const CORE=[
   './',
   './index.html',
   './manifest.webmanifest',
-  './icons/icon-192.webp?v=1', '../assets/hawary-logo.webp?v=1'
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-512-maskable.png', '../assets/hawary-logo.webp?v=1'
 ];
 self.addEventListener('install',event=>{
   event.waitUntil(
