@@ -1,36 +1,33 @@
 {
   "id": "/HwaryFresh/daily-app/",
-  "name": "Sina Pure - دفتر اليومية",
-  "short_name": "Sina Pure",
-  "description": "دفتر اليومية لشركة سينا بيور",
+  "name": "دفتر اليومية",
+  "short_name": "دفتر اليومية",
+  "description": "التسجيل اليومي السريع",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/HwaryFresh/daily-app/?source=pwa",
   "scope": "/HwaryFresh/daily-app/",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui"
-  ],
+  "display_override": ["standalone"],
   "orientation": "portrait",
   "background_color": "#071a35",
   "theme_color": "#071a35",
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/HwaryFresh/icons/sina-pure-icon-192.png",
+      "src": "/HwaryFresh/daily-app/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/HwaryFresh/icons/sina-pure-icon-512.png",
+      "src": "/HwaryFresh/daily-app/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/HwaryFresh/icons/sina-pure-icon-512-maskable.png",
+      "src": "/HwaryFresh/daily-app/icons/icon-512-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
