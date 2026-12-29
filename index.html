@@ -951,85 +951,6 @@ button:focus-visible,.btn:focus-visible,input[type="button"]:focus-visible,input
   #main table, #main th, #main td { text-align:center!important; }
 }
 </style>
-<style id="hawary-main-modern-indigo-theme">
-:root{
- color-scheme:dark;
- --g:#302064;--gd:#211448;--au:#d8b45e;
- --bg:#09051f;--c:#17113b;--t:#f5f1ff;--m:#b9afd8;
- --r:#ff718e;--b:#49317f;--card:#17113b;
-}
-body{background:radial-gradient(ellipse at 90% -8%,rgba(111,55,255,.30),transparent 42%),radial-gradient(ellipse at 4% 35%,rgba(20,184,226,.12),transparent 35%),#09051f!important;color:var(--t)!important}
-.top{background:linear-gradient(90deg,#17103b,#302064)!important;color:#fff;border-bottom:2px solid #a78bfa!important}
-.top b{color:#e8dcff!important}
-nav{background:linear-gradient(180deg,#100b2b,#211448 60%,#302064)!important}
-nav a{color:#d8cff4!important}
-nav a.on{background:linear-gradient(90deg,#a78bfa,#6d4bc2)!important;color:#100b2b!important}
-main{color:var(--t)}
-h1,.barrel-history h3,.person-history h3{color:#d7c8ff!important}
-h1:after{background:linear-gradient(90deg,#22d3ee,#a78bfa)!important}
-.st,.card{background:linear-gradient(145deg,#1c1544,#120d30)!important;border:1px solid #49317f!important;color:#f5f1ff!important;box-shadow:0 10px 28px rgba(0,0,0,.24)!important}
-.st{border-top:3px solid #a78bfa!important}
-.st small,.row small,label{color:#b9afd8!important}
-.hd{background:linear-gradient(135deg,#302064,#174b68)!important;border-bottom:3px solid #d8b45e!important}
-.hd .st{background:rgba(255,255,255,.09)!important}
-.btn{background:linear-gradient(135deg,#7541e8,#4922a8)!important;color:#fff!important;box-shadow:0 5px 16px rgba(91,42,190,.22)!important}
-.btn.au{background:linear-gradient(135deg,#e4bd69,#a97927)!important;color:#211448!important}
-input,select,textarea{background:#0d0927!important;color:#f5f1ff!important;border-color:#514080!important}
-input:focus,select:focus,textarea:focus{outline:2px solid #22d3ee!important}
-.md{background:rgba(5,3,18,.78)!important;backdrop-filter:blur(7px)}
-.md>div{background:linear-gradient(145deg,#21164b,#120d30)!important;color:#f5f1ff!important;border:1px solid #6545a5!important;border-top:4px solid #a78bfa!important}
-.hero{background:linear-gradient(145deg,#21164b,#120d30)!important;border:1px solid #6545a5!important;color:#f5f1ff!important}
-.hero b{color:#e5d8ff!important}.hero span{color:#b9afd8!important}
-.toast{background:#211448!important;border:1px solid #a78bfa!important;color:#fff!important}
-.av{background:linear-gradient(135deg,#7541e8,#302064)!important;color:#f5d078!important}
-.bt{background:#33245e!important}
-.ft{color:#d8b45e!important}
-.person-profile{background:linear-gradient(145deg,#21164b,#100b2b)!important;border-color:#59428f!important}
-.person-profile:before{background:linear-gradient(90deg,#22d3ee,#a78bfa,#d8b45e)!important}
-.person-avatar{background:linear-gradient(145deg,#7541e8,#302064)!important;border-color:#a78bfa!important;color:#fff!important}
-.person-metric{background:#120d30!important;border-color:#49317f!important}
-.person-metric small{color:#b9afd8!important}.person-metric b{color:#f5d078!important}
-.person-balance{background:#211448!important;border-color:#a78bfa!important;color:#f5f1ff!important}
-.person-balance small{color:#c8bee6!important}.person-balance b{color:#72e0c2!important}
-.barrel-summary span{background:#120d30!important;border-color:#49317f!important;color:#f5f1ff!important}
-.barrel-summary b{color:#d7c8ff!important}
-.person-history .ledger-table-wrap{background:#17113b!important;border-color:#49317f!important}
-.person-history .ledger-table th,.person-history .ledger-table td{border-color:#493a70!important;color:#f5f1ff!important}
-.person-history .ledger-table thead th{background:#332064!important;color:#fff!important}
-.person-history .ledger-table tbody tr:nth-child(even){background:#211849!important}
-.person-history .ledger-table tbody tr:hover{background:#30205f!important}
-#authGate{background:radial-gradient(900px 500px at 80% 0%,rgba(111,55,255,.25),transparent 60%),#09051f!important;color:#f5f1ff!important}
-#authGate .auth-card{background:linear-gradient(145deg,#21164b,#120d30)!important;border-color:#6545a5!important;color:#f5f1ff!important}
-#authGate h1{color:#e5d8ff!important}#authGate p{color:#c8bee6!important}
-#authGate .auth-action{background:linear-gradient(135deg,#7541e8,#4922a8)!important}
-#splash{background:radial-gradient(circle at 50% 40%,#302064,#100b2b 70%,#070416)!important}
-#splash img{background:#211448!important;box-shadow:0 0 70px rgba(167,139,250,.35)!important}
-#splash i{background:linear-gradient(90deg,transparent,#22d3ee,#a78bfa,transparent)!important}
-#splash p{color:#e5d8ff!important}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#09051f;--c:#17113b;--t:#f5f1ff;--m:#b9afd8;--b:#49317f;--r:#ff718e}}
-:root[data-theme=dark]{--bg:#09051f;--c:#17113b;--t:#f5f1ff;--m:#b9afd8;--b:#49317f;--r:#ff718e}
-@media(prefers-reduced-motion:reduce){.top::after{animation:none!important}}
-
-/* Complete main-ledger coverage: tables, secondary panels, filters and controls */
-#main, main, .content, .workspace{color:var(--t)!important}
-section,.panel,.box,.section,.report,.summary,.toolbar,.filters,.table-wrap,.ledger-table-wrap{
- background-color:#17113b!important;color:#f5f1ff!important;border-color:#49317f!important
-}
-table{background:#17113b!important;color:#f5f1ff!important;border-color:#49317f!important}
-th,thead th{background:#302064!important;color:#fff!important;border-color:#59428f!important}
-td,tbody td{color:#f5f1ff!important;border-color:#493a70!important}
-tbody tr:nth-child(even){background:#211849!important}
-tbody tr:hover{background:#30205f!important}
-button:not(.btn),[role=button]{border-color:#59428f!important}
-input::placeholder,textarea::placeholder{color:#9386b8!important;opacity:1!important}
-option{background:#17113b!important;color:#f5f1ff!important}
-a{color:#8de8f5}
-hr{border-color:#49317f!important}
-.badge,.tag,.pill,.chip{background:#33245e!important;color:#e8dcff!important;border-color:#6545a5!important}
-.tab,.tabs button{background:#211448!important;color:#d8cff4!important;border-color:#49317f!important}
-.tab.active,.tabs button.active,.tab.on{background:#7541e8!important;color:#fff!important}
-details,details>summary{background:#17113b!important;color:#f5f1ff!important;border-color:#49317f!important}
-</style>
 <style id="daily-ledger-matching-theme">
 :root{color-scheme:dark;--bg:#081321!important;--c:#102438!important;--t:#f1f7fa!important;--m:#a9bfca!important;--b:#29495d!important;--r:#ff8d83!important;--g:#0d907a!important;--gd:#086453!important;--au:#43cfb5!important}
 html,body{background:radial-gradient(circle at 90% 0%,#164357 0,transparent 38%),#081321!important;color:#f1f7fa!important}
@@ -1087,6 +1008,101 @@ a{color:#43cfb5!important}hr{border-color:#29495d!important}
 .badge,.tag,.pill,.chip,.sy{background:#173247!important;color:#43cfb5!important;border-color:#29495d!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081321;--c:#102438;--t:#f1f7fa;--m:#a9bfca;--b:#29495d}}
 </style>
+
+<style id="hawary-daily-theme-final-v2">
+:root{
+ color-scheme:dark!important;
+ --bg:#081321!important;--c:#102438!important;--t:#f1f7fa!important;
+ --m:#a9bfca!important;--b:#29495d!important;--r:#ff8d83!important;
+ --g:#0d907a!important;--gd:#086453!important;--au:#43cfb5!important;
+}
+html,body,body.auth-locked{
+ background:radial-gradient(circle at 90% 0%,#164357 0,transparent 38%),#081321!important;
+ background-color:#081321!important;color:#f1f7fa!important;
+}
+body *,#main *,main *{scrollbar-color:#29495d #081321}
+.top,#main .top{background:linear-gradient(130deg,#102438,#173247)!important;color:#f1f7fa!important;border-bottom:2px solid #43cfb5!important}
+.top b,.top span{color:#f1f7fa!important}
+nav{background:linear-gradient(180deg,#081321,#102438 65%,#173247)!important;color:#f1f7fa!important}
+nav a{color:#c3d5de!important}nav a.on{background:#0d907a!important;color:#fff!important}
+.brand{background:#102438!important;border:1px solid #29495d!important}
+h1,h1:after,#main h1,#main h1:after{color:#43cfb5!important}
+h1:after,#main h1:after{background:#43cfb5!important}
+#main .st,#main .card,#main .hero,#main .hd,#main .person-profile,
+#main .person-metric,#main .person-balance,#main .barrel-summary span,
+#main .person-history .ledger-table-wrap,.st,.card,.hero,.hd,
+.person-profile,.person-metric,.person-balance{
+ background:#102438!important;color:#f1f7fa!important;border:1px solid #29495d!important;
+ box-shadow:0 10px 30px #0003!important
+}
+#main .st,.st{border-top:3px solid #43cfb5!important}
+#main .st small,#main .row small,.st small,.row small,label{color:#a9bfca!important}
+#main .st b,#main .hero b,.st b,.hero b{color:#43cfb5!important}
+#main .hd,.hd{background:linear-gradient(135deg,#102438,#173247)!important;border-bottom:3px solid #43cfb5!important}
+#main .hd .st,.hd .st{background:#173247!important;color:#f1f7fa!important}
+.btn,.btn:not(.l),.auth-action{background:linear-gradient(130deg,#0d907a,#086453)!important;color:#fff!important;border-color:#43cfb5!important}
+.btn.au{background:linear-gradient(130deg,#43cfb5,#0d907a)!important;color:#06251f!important}
+.btn.l{background:transparent!important;color:#ff8d83!important}
+input,select,textarea,.md>div{background:#091a28!important;color:#f1f7fa!important;border-color:#36576a!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #43cfb5!important}
+.md{background:rgba(2,10,18,.78)!important}.md>div{border-top:4px solid #43cfb5!important}
+.row,.person-history .ledger-table td,.person-history .ledger-table th{border-color:#29495d!important;color:#f1f7fa!important}
+nav a.on,.tabs .btn.on{background:#0d907a!important;color:#fff!important}
+.tabs .btn{background:#1b3a4f!important;color:#f1f7fa!important}
+#main .hero:not(.dashboard-hero){background:linear-gradient(145deg,#132b3e,#0e2031)!important}
+#main .dashboard-hero{
+ background:radial-gradient(ellipse at 12% 0%,rgba(67,207,181,.18),transparent 45%),linear-gradient(115deg,#102438,#103e43 65%,#102438)!important;
+ border:1px solid rgba(67,207,181,.32)!important;color:#f1f7fa!important
+}
+#main .dashboard-hero-copy>b{color:#f1f7fa!important}
+#main .dashboard-kicker{color:#43cfb5!important}
+#main .dashboard-hero-copy>span:last-child{color:#a9bfca!important}
+#main .analytics-card{background:linear-gradient(145deg,#102438,#0b1d2b 60%,#102c35)!important;border:1px solid #29495d!important;color:#f1f7fa!important}
+#main .analytics-head h2,#main .analytics-total b,#main .dash-chart-label strong{color:#43cfb5!important}
+#main .analytics-head p,#main .analytics-foot{color:#a9bfca!important}
+#main .analytics-total{background:linear-gradient(140deg,#164b51,#17334c)!important;border:1px solid #347a7b!important}
+#main .dash-chart-label{color:#dceaf2!important}
+#main .dash-chart-track{background:#20384b!important;border-color:#34536a!important}
+#main .st{background:linear-gradient(145deg,#142b40,#102236)!important;border-color:#31546c!important}
+#main .st b{color:#43cfb5!important}
+table,#main table{background:#102438!important;color:#f1f7fa!important;border-color:#29495d!important}
+th,thead th,#main th,#main thead th{background:#173247!important;color:#fff!important;border-color:#36576a!important}
+td,tbody td,#main td,#main tbody td{color:#f1f7fa!important;border-color:#29495d!important}
+tbody tr:nth-child(even),#main tbody tr:nth-child(even){background:#0b1d2b!important}
+tbody tr:hover,#main tbody tr:hover{background:#173247!important}
+option{background:#102438!important;color:#f1f7fa!important}
+a{color:#43cfb5!important}hr{border-color:#29495d!important}
+.badge,.tag,.pill,.chip,.sy{background:#173247!important;color:#43cfb5!important;border-color:#29495d!important}
+.person-profile:before{background:linear-gradient(90deg,#0d907a,#43cfb5,#086453)!important}
+.person-avatar{background:linear-gradient(145deg,#0d907a,#173247)!important;border-color:#43cfb5!important;color:#fff!important}
+.person-metric{background:#0b1d2b!important;border-color:#29495d!important}
+.person-metric small{color:#a9bfca!important}.person-metric b{color:#43cfb5!important}
+.person-balance{background:#173247!important;border-color:#43cfb5!important;color:#f1f7fa!important}
+.person-balance small{color:#a9bfca!important}.person-balance b{color:#43cfb5!important}
+.barrel-summary span{background:#0b1d2b!important;border-color:#29495d!important;color:#f1f7fa!important}
+.person-history .ledger-table th{background:#173247!important;color:#fff!important}
+.person-history .ledger-table tbody tr:nth-child(even){background:#0b1d2b!important}
+.toast{background:#102438!important;color:#f1f7fa!important;border-color:#43cfb5!important}
+.av{background:linear-gradient(135deg,#0d907a,#086453)!important;color:#eafffb!important}
+.bt{background:#29495d!important}.bt i{background:#43cfb5!important}
+.ft{color:#43cfb5!important}
+#authGate{background:radial-gradient(circle at 90% 0%,#164357,transparent 42%),#081321!important;color:#f1f7fa!important}
+#authGate .auth-card{background:#102438!important;border-color:#29495d!important;color:#f1f7fa!important}
+#authGate h1{color:#43cfb5!important}#authGate p{color:#a9bfca!important}
+#splash{background:radial-gradient(circle at 50% 40%,#164357,#081321 70%)!important}
+#splash img{background:#102438!important;box-shadow:0 0 70px rgba(67,207,181,.25)!important}
+#splash i{background:linear-gradient(90deg,transparent,#43cfb5,transparent)!important}
+#splash p{color:#43cfb5!important}
+@media(max-width:600px){
+ .page-actions .dash-top-metric{background:#102438!important;color:#f1f7fa!important;border-color:#29495d!important}
+ .page-actions .dash-top-metric small{color:#a9bfca!important}
+ .page-actions .dash-top-metric b{color:#43cfb5!important}
+}
+@media print{
+ html,body{background:#fff!important;color:#000!important}
+}
+</style>
+
 </head><body>
 <div id="authGate"><div class="auth-card"><img id="authLogo" alt="دفتر محاسبة الهواري"><h1>دفتر محاسبة الهواري</h1><p>دفتر الحسابات خاص بالشركة. سجّل الدخول باستخدام أحد حسابات Google المعتمدة للوصول إلى بيانات حسابك.</p><button class="auth-action" id="gateLogin" onclick="googleLogin()">الدخول باستخدام Google</button><div class="auth-status" id="gateStatus">جارٍ الاتصال بخدمة تسجيل الدخول…</div></div></div>
 <div class="top"><button class="menu" onclick="nav.classList.toggle('o')" aria-label="القائمة">☰</button><b>دفتر محاسبة الهواري</b><span>دفتر حسابات تجارة وتصنيع الخرشوف</span><em id="sy" class="sy">📴 غير متصل</em><button id="installApp" class="install-app" style="font-size:12px;line-height:1.3" hidden>＋ تثبيت التطبيق</button></div><script type="application/json" id="claude-artifacts-manifest">{"permissions":[]}</script>
