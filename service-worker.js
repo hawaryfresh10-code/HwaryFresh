@@ -1,4 +1,4 @@
-const CACHE = 'hawary-accounting-shell-v106';
+const CACHE = 'hawary-accounting-shell-v107';
 const CORE = [
   './',
   './index.html',
