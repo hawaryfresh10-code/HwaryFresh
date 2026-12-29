@@ -1,8 +1,8 @@
 {
   "id": "/HwaryFresh/daily-app/",
-  "name": "دفتر حساب - تسجيل اليوم",
-  "short_name": "دفتر حساب",
-  "description": "تسجيل الحركات اليومية ومزامنتها مع دفتر الحسابات",
+  "name": "Sina Pure - دفتر اليومية",
+  "short_name": "Sina Pure",
+  "description": "دفتر اليومية لشركة سينا بيور",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/HwaryFresh/daily-app/?source=pwa",
@@ -18,19 +18,19 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/HwaryFresh/daily-app/icons/icon-192.png",
+      "src": "/HwaryFresh/icons/sina-pure-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/HwaryFresh/daily-app/icons/icon-512.png",
+      "src": "/HwaryFresh/icons/sina-pure-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/HwaryFresh/daily-app/icons/icon-512-maskable.png",
+      "src": "/HwaryFresh/icons/sina-pure-icon-512-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
