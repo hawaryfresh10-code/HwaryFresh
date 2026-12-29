@@ -1,16 +1,20 @@
-const CACHE='daily-ledger-shell-v80';
+const CACHE='daily-ledger-shell-v81';
 const CORE=[
   './',
   './index.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/icon-512-maskable.png', '../assets/hawary-logo.webp?v=1'
+  './icons/icon-512-maskable.png',
+  '../assets/hawary-logo.webp?v=1'
 ];
 self.addEventListener('install',event=>{
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache=>cache.addAll(CORE))
+      .then(cache=>Promise.all(CORE.map(url=>cache.add(url).catch(error=>{
+        console.warn('Daily app optional precache failed:',url,error);
+        return false;
+      }))))
       .then(()=>self.skipWaiting())
   );
 });
