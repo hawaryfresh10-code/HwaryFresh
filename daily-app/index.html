@@ -4,7 +4,7 @@
 <script>
 // Keep the GitHub Pages copy from acting as a second daily-ledger app.
 // The Cloudflare-hosted app remains unchanged because this only matches github.io.
-if (location.hostname === 'hawaryfresh10-code.github.io' && /\\/HwaryFresh\\/daily-app(?:\\/|$)/i.test(location.pathname)) {
+if (location.hostname === 'hawaryfresh10-code.github.io' && location.pathname.toLowerCase().includes('/hwaryfresh/daily-app')) {
   location.replace('https://hawary-accounting-api.mahehoud012.workers.dev/daily-app/' + location.search + location.hash);
 }
 </script>
