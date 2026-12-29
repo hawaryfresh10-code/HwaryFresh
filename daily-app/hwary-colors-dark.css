@@ -72,39 +72,21 @@ input:focus, select:focus, textarea:focus {
 .positive, .success { color: var(--hw-success); }
 .negative, .danger { color: var(--hw-danger); }
 
-/* توحيد عناصر الدفتر الأساسي واليومية مع لوحة الألوان الجديدة */
-:root { color-scheme: dark; }
-.metric, .home-tile, .entry, .pill, .summary,
-.report-table, .report-table th, .report-table td {
-  border-color: var(--hw-border) !important;
-}
-.metric, .home-tile, .entry, .summary {
-  background-color: var(--hw-card-bg);
-  color: var(--hw-text);
-}
-.metric small, .sub, .hint, label { color: var(--hw-muted); }
-.report-table th {
-  background: #173B35 !important;
-  color: #F0FAF6 !important;
-}
-.report-table td {
-  background: #111C1A !important;
-  color: #E8F1EE !important;
-}
-.report-table tbody tr:nth-child(even) td {
-  background: #172823 !important;
-}
-.report-table tfoot td {
-  background: #20483E !important;
-  color: #F0FAF6 !important;
-}
-.pill { color: var(--hw-accent-light); }
-.secondary, .install-btn {
-  background: #173B35 !important;
-  color: #E8F1EE !important;
-  border-color: var(--hw-border) !important;
-}
-button:focus-visible, a:focus-visible {
-  outline: 2px solid var(--hw-accent-light);
-  outline-offset: 2px;
+/* مطابقة مكونات دفتر اليومية مع نفس لوحة الألوان */
+:root{color-scheme:dark;--bg:#0B1220;--panel:#111C1A;--panel2:#173B35;--line:#263B36;--mint:#20D99A;--txt:#E8F1EE;--muted:#91A39D;--red:#E56B6F}
+body{background:radial-gradient(circle at 90% 0%,#12352F 0,transparent 38%),var(--hw-page-bg)!important;color:var(--hw-text)!important}
+.metric,.home-tile,.entry,.summary{background:#111C1A!important;color:#E8F1EE!important;border-color:#263B36!important}
+.metric small,.sub,.hint,label,.entry small{color:#91A39D!important}
+.pill,.status,.report-total{color:#20D99A!important;border-color:#263B36!important}
+.secondary,.install-btn{background:#173B35!important;color:#E8F1EE!important;border-color:#263B36!important}
+.report-table{border-color:#263B36!important}
+@media screen{
+ .report-table th{background:#173B35!important;color:#E8F1EE!important}
+ .report-table td{background:#111C1A!important;color:#E8F1EE!important;border-color:#263B36!important}
+ .report-table tbody tr:nth-child(even) td{background:#172823!important}
+ .report-table tfoot td{background:#20483E!important;color:#E8F1EE!important}
+ #reportTables .daily-report-section{background:#111C1A!important;border-color:#263B36!important}
+ #reportTables .daily-report-section h3{background:#12352F!important;color:#E8F1EE!important}
+ .report-table .report-total{color:#9AEBDD!important}
+ .entry .amount,.entry b{color:#E8F1EE!important;text-shadow:none!important}
 }
