@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script>
+// Keep the GitHub Pages copy from acting as a second daily-ledger app.
+// The Cloudflare-hosted app remains unchanged because this only matches github.io.
+if (location.hostname === 'hawaryfresh10-code.github.io' && /\\/HwaryFresh\\/daily-app(?:\\/|$)/i.test(location.pathname)) {
+  location.replace('https://hawary-accounting-api.mahehoud012.workers.dev/daily-app/' + location.search + location.hash);
+}
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#081321"><meta name="description" content="تسجيل الحركات اليومية ومزامنتها مع دفتر الحسابات">
 <link rel="manifest" href="./manifest.webmanifest">
