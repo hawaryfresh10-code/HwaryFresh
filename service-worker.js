@@ -1,39 +1,88 @@
-const CACHE = 'sina-pure-foods-shell-v91';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png?v=72', './icons/icon-512.png?v=71', './icons/icon-512-maskable.png?v=71'];
+const CACHE = 'hawary-accounting-shell-v92';
+const CORE = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icons/icon-192.png?v=72',
+  './icons/icon-512.png?v=71',
+  './icons/icon-512-maskable.png?v=71'
+];
+const CDN_HOSTS = new Set([
+  'www.gstatic.com',
+  'apis.google.com',
+  'cdnjs.cloudflare.com',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com',
+  'cdn.jsdelivr.net'
+]);
+
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(cache => Promise.all(CORE.map(url => cache.add(url).catch(error => {
+        console.warn('Accounting app precache failed:', url, error);
+        return false;
+      }))))
+      .then(() => self.skipWaiting())
+  );
 });
+
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  event.waitUntil(
+    caches.keys()
+      // Delete only older accounting-shell caches. Do not touch the daily ledger cache.
+      .then(keys => Promise.all(keys.filter(key =>
+        key.startsWith('hawary-accounting-shell-') && key !== CACHE
+      ).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
 });
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
+
   const url = new URL(req.url);
-  // Keep the app shell available after its first successful online visit.
+
   if (url.origin === self.location.origin) {
-    // Always check the network for app navigations so installed phones receive the latest HTML.
     if (req.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
-      event.respondWith(fetch(req, { cache: 'no-store' }).then(res => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then(cache => cache.put(req, copy));
-        }
-        return res;
-      }).catch(() => caches.match(req).then(cached => cached || caches.match('./index.html'))));
+      event.respondWith(
+        fetch(req, { cache: 'no-store' }).then(response => {
+          if (response && response.ok) {
+            caches.open(CACHE).then(cache => cache.put(req, response.clone()));
+          }
+          return response;
+        }).catch(() =>
+          caches.match(req).then(cached => cached || caches.match('./index.html'))
+        )
+      );
       return;
     }
-    event.respondWith(caches.match(req).then(cached => cached || fetch(req).then(res => {
-      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-      return res;
-    }).catch(() => caches.match('./index.html'))));
+
+    event.respondWith(
+      caches.match(req).then(cached => cached || fetch(req).then(response => {
+        if (response && response.ok) {
+          caches.open(CACHE).then(cache => cache.put(req, response.clone()));
+        }
+        return response;
+      }))
+    );
     return;
   }
-  // Cache successful cross-origin libraries/fonts after they have been fetched online.
-  if (['www.gstatic.com','cdnjs.cloudflare.com','fonts.googleapis.com','fonts.gstatic.com','cdn.jsdelivr.net'].includes(url.hostname)) {
-    event.respondWith(caches.match(req).then(cached => cached || fetch(req).then(res => {
-      if (res && (res.ok || res.type === 'opaque')) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-      return res;
-    })));
+
+  // Keep Firebase SDK modules available offline after a successful online visit.
+  // Authentication and database API requests are deliberately not cached.
+  if (CDN_HOSTS.has(url.hostname)) {
+    event.respondWith(
+      caches.match(req).then(cached => {
+        const network = fetch(req).then(response => {
+          if (response && (response.ok || response.type === 'opaque')) {
+            caches.open(CACHE).then(cache => cache.put(req, response.clone()));
+          }
+          return response;
+        });
+        return cached || network;
+      })
+    );
   }
 });
