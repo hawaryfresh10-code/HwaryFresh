@@ -1196,6 +1196,45 @@ input:focus,select:focus,textarea:focus{outline:2px solid #D6B86A!important;box-
 }
 </style>
 <link rel="stylesheet" href="./hwary-colors-dark.css">
+<style id="hawary-final-green-theme">
+@media screen{
+:root{color-scheme:dark!important;--g:#12A875!important;--gd:#086044!important;--au:#35C7B5!important;--bg:#0B1220!important;--c:#111C1A!important;--t:#E8F1EE!important;--m:#91A39D!important;--r:#E56B6F!important;--b:#263B36!important}
+html,body,#main{background:#0B1220!important;color:#E8F1EE!important}
+body{background-image:radial-gradient(900px 520px at 88% -10%,rgba(22,199,132,.18),transparent 62%),radial-gradient(850px 480px at -8% 110%,rgba(53,199,181,.12),transparent 62%)!important}
+.top{background:linear-gradient(100deg,#0B1715,#12352F)!important;color:#E8F1EE!important;border:0!important}
+.top b,.top span{color:#9AEBDD!important}
+nav{background:linear-gradient(180deg,#0A1514,#0B1715 60%,#12352F)!important;color:#E8F1EE!important}
+nav a{color:#A8BDB5!important}nav a.on{background:linear-gradient(100deg,#16C784,#35C7B5)!important;color:#06140F!important}
+.brand,.hero,.st,.card,.person-profile,.person-metric,.person-balance,.md>div{background:#111C1A!important;color:#E8F1EE!important;border-color:#263B36!important}
+.hero b,h1,.barrel-history h3,.person-history h3{color:#20D99A!important}
+.hero span,.st small,.row small,label,.person-identity small,.person-identity span,.person-metric small,.person-balance small{color:#91A39D!important}
+h1:after{background:#35C7B5!important}.st{border-top:3px solid #35C7B5!important}
+.hd{background:linear-gradient(135deg,#12352F,#16483D)!important;color:#E8F1EE!important;border-bottom:3px solid #35C7B5!important}
+.hd .st{background:#173B35!important;color:#E8F1EE!important}
+.btn,.btn:not(.l),.auth-action{background:linear-gradient(135deg,#20D99A,#16C784)!important;color:#06140F!important;border:1px solid #35C7B5!important}
+.btn.au{background:linear-gradient(135deg,#35C7B5,#159D83)!important;color:#041511!important}.btn.l{background:transparent!important;color:#E56B6F!important}
+input,select,textarea{background:#0D1718!important;color:#E8F1EE!important;border-color:#263B36!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #35C7B5!important}
+.person-profile{background:linear-gradient(145deg,#12352F,#0B2119)!important}
+.person-avatar,.av{background:linear-gradient(135deg,#16C784,#087F70)!important;color:#06140F!important;border-color:#35C7B5!important}
+.person-metric{background:#0D1718!important;border-color:#263B36!important}
+.person-identity b,.person-metric b{color:#9AEBDD!important}
+.person-balance{background:#173B35!important;color:#E8F1EE!important;border-color:#35C7B5!important}
+.person-balance b,.net-value,.profit-gain,.ok{color:#20D99A!important}.bad,.profit-loss{color:#E56B6F!important}
+.barrel-summary span{background:#0D1718!important;border-color:#263B36!important;color:#E8F1EE!important}.barrel-summary b{color:#20D99A!important}
+table,#main table{background:#111C1A!important;color:#E8F1EE!important;border-color:#263B36!important}
+th,thead th{background:#173B35!important;color:#9AEBDD!important;border-color:#263B36!important}
+td,tbody td{background:#111C1A!important;color:#E8F1EE!important;border-color:#263B36!important}
+tbody tr:nth-child(even) td{background:#172823!important}
+.toast{background:#12352F!important;color:#E8F1EE!important;border-color:#35C7B5!important}
+#authGate{background:#0B1220!important;color:#E8F1EE!important}#authGate .auth-card{background:#111C1A!important;border-color:#263B36!important;color:#E8F1EE!important}
+#authGate h1{color:#20D99A!important}#authGate p{color:#91A39D!important}
+#splash{background:radial-gradient(circle at 50% 40%,#16483D,#0B1715 65%,#070D12)!important}
+#splash img{background:#111C1A!important;border-color:#35C7B5!important}#splash p,.ft{color:#9AEBDD!important}
+.sy{background:#173B35!important;color:#9AEBDD!important}.bt{background:#263B36!important}.bt i{background:linear-gradient(90deg,#16C784,#35C7B5)!important}
+}
+@media print{html,body{background:#fff!important;color:#000!important}}
+</style>
 </head><body>
 <div id="authGate"><div class="auth-card"><img id="authLogo" alt="دفتر محاسبة الهواري"><h1>دفتر محاسبة الهواري</h1><p>دفتر الحسابات خاص بالشركة. سجّل الدخول باستخدام أحد حسابات Google المعتمدة للوصول إلى بيانات حسابك.</p><button class="auth-action" id="gateLogin" onclick="googleLogin()">الدخول باستخدام Google</button><div class="auth-status" id="gateStatus">جارٍ الاتصال بخدمة تسجيل الدخول…</div></div></div>
 <div class="top"><button class="menu" onclick="nav.classList.toggle('o')" aria-label="القائمة">☰</button><b>دفتر محاسبة الهواري</b><span>دفتر حسابات تجارة وتصنيع الخرشوف</span><em id="sy" class="sy">📴 غير متصل</em><button id="installApp" class="install-app" style="font-size:12px;line-height:1.3" hidden>＋ تثبيت التطبيق</button></div><script type="application/json" id="claude-artifacts-manifest">{"permissions":[]}</script>
