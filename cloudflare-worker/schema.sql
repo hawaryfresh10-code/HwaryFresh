@@ -3,7 +3,7 @@
 CREATE TABLE IF NOT EXISTS account_books (
   uid TEXT PRIMARY KEY NOT NULL,
   email TEXT NOT NULL,
-  data_json TEXT NOT NULL CHECK (json_valid(data_json)),
+  data TEXT NOT NULL CHECK (json_valid(data)),
   updated_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_account_books_email ON account_books(email);
