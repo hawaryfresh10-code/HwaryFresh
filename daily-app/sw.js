@@ -1,4 +1,4 @@
-const CACHE='daily-ledger-shell-v77';
+const CACHE='daily-ledger-shell-v78';
 const CORE=[
   './',
   './index.html',
@@ -8,6 +8,14 @@ const CORE=[
   './icons/icon-512.png',
   './icons/icon-512-maskable.png'
 ];
+const CDN_HOSTS=new Set([
+  'www.gstatic.com',
+  'apis.google.com',
+  'cdnjs.cloudflare.com',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com',
+  'cdn.jsdelivr.net'
+]);
 self.addEventListener('install',event=>{
   event.waitUntil(
     caches.open(CACHE)
@@ -26,22 +34,41 @@ self.addEventListener('activate',event=>{
   );
 });
 self.addEventListener('fetch',event=>{
-  if(event.request.method!=='GET') return;
-  const url=new URL(event.request.url);
-  if(url.origin!==self.location.origin) return;
-  if(event.request.mode==='navigate'){
+  const req=event.request;
+  if(req.method!=='GET')return;
+  const url=new URL(req.url);
+  if(url.origin===self.location.origin){
+    if(req.mode==='navigate'){
+      event.respondWith(
+        fetch(req,{cache:'no-store'}).then(response=>{
+          if(response.ok)caches.open(CACHE).then(cache=>cache.put(req,response.clone()));
+          return response;
+        }).catch(()=>caches.match(req).then(response=>response||caches.match('./index.html')))
+      );
+      return;
+    }
     event.respondWith(
-      fetch(event.request,{cache:'no-store'}).then(response=>{
-        if(response.ok) caches.open(CACHE).then(cache=>cache.put(event.request,response.clone()));
-        return response;
-      }).catch(()=>caches.match(event.request).then(response=>response||caches.match('./index.html')))
+      caches.match(req).then(response=>response||fetch(req).then(result=>{
+        if(result.ok)caches.open(CACHE).then(cache=>cache.put(req,result.clone()));
+        return result;
+      }))
     );
     return;
   }
-  event.respondWith(
-    caches.match(event.request).then(response=>response||fetch(event.request).then(result=>{
-      if(result.ok) caches.open(CACHE).then(cache=>cache.put(event.request,result.clone()));
-      return result;
-    }))
-  );
+  // Firebase Auth and its SDK modules must remain available offline after
+  // the first successful online visit, so the saved Firebase session can restore.
+  if(CDN_HOSTS.has(url.hostname)){
+    event.respondWith(
+      caches.match(req).then(cached=>{
+        const network=fetch(req).then(response=>{
+          if(response&&(response.ok||response.type==='opaque')){
+            const copy=response.clone();
+            caches.open(CACHE).then(cache=>cache.put(req,copy));
+          }
+          return response;
+        });
+        return cached||network.catch(error=>{throw error});
+      })
+    );
+  }
 });
