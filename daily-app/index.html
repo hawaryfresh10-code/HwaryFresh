@@ -595,5 +595,5 @@ if('serviceWorker'in navigator){
     reg.update().catch(()=>{});
   }).catch(()=>{});
 }
-window.addEventListener('online',()=>{online=true;syncQueue().catch(e=>{setPill('تعذر التزامن');say('saveStatus','تعذرت المزامنة: '+e.message)})});window.addEventListener('offline',()=>{online=false;setPill('بدون إنترنت')});
+window.addEventListener('online',()=>{online=true;(queue.length?syncQueue():load()).catch(e=>{setPill('تعذر التزامن');say('saveStatus','تعذرت المزامنة: '+e.message)})});window.addEventListener('offline',()=>{online=false;setPill('بدون إنترنت')});
 </script></body></html>
