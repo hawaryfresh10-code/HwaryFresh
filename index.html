@@ -2086,7 +2086,16 @@ try{
  window.revokeViewerAccountCloud=async email=>{if(!isAuthorized||isReadOnly||!currentOwnerUid)throw Error('غير مصرح');await api('/api/viewers?email='+encodeURIComponent(String(email||'').trim().toLowerCase()),{method:'DELETE'})};
  onAuthStateChanged(auth,async u=>{
   const gen=++authGeneration;stopSync();currentUid=null;isAuthorized=false;db=emptyBook();R();lockSite('جارٍ التحقق من الحساب…');
-  if(!u){buttons(null);sst('off');lockSite('سجّل الدخول بحساب Google معتمد للمتابعة.');return}
+  if(!u){
+   buttons(null);sst('off');
+   // A device that completed an authorized online login may reopen its own cached book offline.
+   let trusted=null;try{trusted=JSON.parse(localStorage.getItem('hawary-offline-trust-v1')||'null')}catch(_){}
+   if(!navigator.onLine&&trusted&&ALLOWED_EMAILS.has(String(trusted.email||'').toLowerCase())&&trusted.uid){
+    const key='sina-pure-offline-v1:'+trusted.uid,cached=readLocalBook(key);
+    if(cached){currentUid=trusted.uid;currentOwnerUid=trusted.uid;localBookKey=key;localDirty=readLocalDirty(key);db=cached;R();isAuthorized=true;isReadOnly=false;const localUser={uid:trusted.uid,email:trusted.email};buttons(localUser);unlockSite(localUser);sst('off');status('تم فتح الدفتر من النسخة المحلية بعد التحقق السابق على هذا الجهاز. ستتم المزامنة عند عودة الإنترنت.');return}
+   }
+   lockSite('سجّل الدخول بحساب Google معتمد للمتابعة.');return
+  }
   const email=(u.email||'').toLowerCase().trim();if(!u.emailVerified){buttons(null);await rejectUser(u,'يجب تأكيد البريد الإلكتروني قبل الدخول.');return}
   const uid=u.uid;currentUid=uid;localBookKey=null;localDirty=false;isReadOnly=false;
   try{
@@ -2124,7 +2133,9 @@ try{
      try{localStorage.setItem(localBookKey+':base',String(lastRemoteUpdatedAt))}catch(_){}
     }
     if(gen!==authGeneration||auth.currentUser?.uid!==uid)return;
-    isAuthorized=true;buttons(u);unlockSite(u);if(!localDirty||isReadOnly)sst('ok');
+    isAuthorized=true;
+    if(!isReadOnly){try{localStorage.setItem('hawary-offline-trust-v1',JSON.stringify({uid,email,verifiedAt:Date.now()}))}catch(e){console.warn('Offline trust marker:',e)}}
+    buttons(u);unlockSite(u);if(!localDirty||isReadOnly)sst('ok');
     stopWatch=setInterval(async()=>{if(gen!==authGeneration||auth.currentUser?.uid!==uid||!isAuthorized||!navigator.onLine)return;try{
      const latest=await api('/api/account');if(gen!==authGeneration||auth.currentUser?.uid!==uid)return;
      if(isReadOnly&&latest.role!=='viewer')throw Error('تم إلغاء صلاحية حساب العرض.');
