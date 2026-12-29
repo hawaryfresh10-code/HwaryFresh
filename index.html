@@ -2177,6 +2177,17 @@ if(syncBadge){syncBadge.setAttribute('role','button');syncBadge.setAttribute('ta
 </script>
 <script>
 // PWA shell: install prompt and offline app-shell caching.
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!sessionStorage.getItem('accountingAppControllerReload')){
+      sessionStorage.setItem('accountingAppControllerReload','1');
+      location.reload();
+    }
+  });
+  navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'}).then(reg=>{
+    reg.update().catch(()=>{});
+  }).catch(error=>console.warn('Accounting service worker:',error));
+}
 let deferredInstallPrompt = null;
 const installControl = document.getElementById('installApp');
 window.addEventListener('beforeinstallprompt', (event) => {
