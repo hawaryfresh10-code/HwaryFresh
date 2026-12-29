@@ -2124,8 +2124,8 @@ const sty=document.createElement('style');sty.textContent=Array.from({length:16}
 $('nav').classList.add('in');setTimeout(()=>$('nav').classList.remove('in'),3600);
 splash.querySelector('img').src=LOGO;
 const authLogo=document.getElementById('authLogo');if(authLogo)authLogo.src=LOGO;
-const hs=()=>{if(!splash.isConnected||splash.classList.contains('out'))return;splash.classList.add('out');pg();setTimeout(()=>splash.remove(),1400)};
-splash.onclick=hs;setTimeout(hs,rm?0:3000);
+const hs=()=>{if(!splash.isConnected||splash.classList.contains('out'))return;splash.classList.add('out');pg();setTimeout(()=>splash.remove(),350)};
+splash.onclick=hs;setTimeout(hs,rm?0:500);
 
 // Firebase + Google sign-in and per-user Firestore sync.
 window.getKhrData=()=>db;
