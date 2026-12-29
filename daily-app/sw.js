@@ -1,11 +1,11 @@
-const CACHE='daily-ledger-shell-v82';
+const CACHE='daily-ledger-shell-v83';
 const CORE=[
   './',
   './index.html',
   './manifest.webmanifest',
-  '../icons/sina-pure-icon-192.png',
-  '../icons/sina-pure-icon-512.png',
-  '../icons/sina-pure-icon-512-maskable.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-512-maskable.png',
   '../assets/hawary-logo.webp?v=1'
 ];
 self.addEventListener('install',event=>{
