@@ -1,15 +1,20 @@
-const CACHE='daily-ledger-shell-v76';
+const CACHE='daily-ledger-shell-v77';
 const CORE=[
   './',
   './index.html',
   './manifest.webmanifest',
   './icon.svg',
-  './icons/icon-192.png'
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-512-maskable.png'
 ];
 self.addEventListener('install',event=>{
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache=>cache.addAll(CORE))
+      .then(cache=>Promise.all(CORE.map(url=>cache.add(url).catch(error=>{
+        console.warn('Daily app precache failed:',url,error);
+        return false;
+      }))))
       .then(()=>self.skipWaiting())
   );
 });
