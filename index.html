@@ -2408,7 +2408,7 @@ try{
      if(isReadOnly&&latest.role!=='viewer')throw Error('تم إلغاء صلاحية حساب العرض.');
      if(latest.role==='viewer')isReadOnly=true;
      const stamp=Number(latest.updatedAt||0);
-     if(stamp>lastRemoteUpdatedAt&&!localDirty&&latest.data&&typeof latest.data==='object'){
+     if((stamp>lastRemoteUpdatedAt||JSON.stringify(latest.data)!==JSON.stringify(window.getKhrData()))&&!localDirty&&latest.data&&typeof latest.data==='object'){
       applyingRemote=true;try{window.setKhrData(latest.data);window.persistLocalBook(latest.data,false);lastRemoteUpdatedAt=stamp;try{localStorage.setItem(localBookKey+':base',String(stamp))}catch(_){}}finally{applyingRemote=false}sst('ok');
      }else if(stamp>lastRemoteUpdatedAt&&localDirty){sst('er');status('توجد تعديلات محلية غير مرفوعة وتحديث أحدث على السحابة. لم نستبدل أي نسخة.');}
     }catch(e){console.warn('D1 polling:',e);if(isReadOnly&&gen===authGeneration){stopSync();await rejectUser(u,'تم إلغاء صلاحية حساب العرض أو تعذر التحقق منها.')}else if(gen===authGeneration){sst('er');status('تعذر الاتصال بالسحابة؛ بيانات الجهاز ما زالت محفوظة.')}}
