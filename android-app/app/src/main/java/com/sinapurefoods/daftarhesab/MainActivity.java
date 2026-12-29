@@ -9,7 +9,7 @@ import androidx.browser.customtabs.CustomTabsIntent;
 
 public class MainActivity extends AppCompatActivity {
     private static final String APP_URL =
-        "https://sinapurefoods.github.io/sina-pure-foods/daily-app/";
+        "https://hwary-daily-ledger.pages.dev/daily-app/";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
