@@ -1,9 +1,8 @@
-const CACHE='daily-ledger-shell-v80';
+const CACHE='daily-ledger-shell-v81';
 const CORE=[
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-512-maskable.png'
