@@ -1137,7 +1137,76 @@ function buildMainPrintHtml(sourceNode,{pageCount=1,orientation='portrait'}={}){
  .main-print-content .ok,.main-print-content .profit-gain{color:#167245!important;font-weight:900!important}
  .main-print-content img{max-width:100%}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
  `;
- return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+document.baseURI+'">'+links+styles+'<style>'+css+'</style></head><body>'+pages+'</body></html>';
+ return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+document.baseURI+'">'+links+styles+'<style>'+css+'</style><style id="hawary-published-emerald-theme-v2">
+@media screen{
+:root{
+ color-scheme:dark!important;
+ --g:#12A875;--gd:#086044;--au:#D6B86A;--bg:#071A15;--c:#10291F;
+ --t:#F0F7F2;--m:#A8C1B4;--r:#F07878;--b:#28503F;
+ --card:#10291F;--panel:#10291F;--panel2:#183A2D;
+}
+html,body{background:#071A15!important;color:#F0F7F2!important}
+body{background-image:radial-gradient(900px 520px at 88% -10%,rgba(8,127,91,.22),transparent 62%),radial-gradient(850px 480px at -8% 110%,rgba(15,92,94,.16),transparent 62%)!important;background-attachment:fixed!important}
+.top{background:linear-gradient(100deg,#086044,#087F70)!important;color:#F0F7F2!important;border:0!important;box-shadow:0 5px 20px #04110C99!important}
+.top b,.top span{color:#F1D78D!important}
+.top button,.top .menu{background:#15533E!important;color:#F0F7F2!important;border:1px solid #3B7057!important}
+nav{background:linear-gradient(180deg,#086044,#123D35 58%,#193B36)!important;color:#F0F7F2!important;box-shadow:-4px 0 18px #04110C99!important}
+nav a{color:#C8DDD0!important}
+nav a:hover{background:rgba(184,154,90,.13)!important}
+nav a.on{background:linear-gradient(100deg,#168B69,#0D684E)!important;color:#F4FAF5!important;box-shadow:0 2px 9px #090f0d66!important}
+.brand,.hero{background:#10291F!important;border:1px solid #35614D!important;color:#F0F7F2!important;box-shadow:0 5px 18px #04110C55!important}
+.brand img,.hero img{background:transparent!important}
+.hero b,h1,.barrel-history h3,.person-history h3{color:#48D6A0!important}
+.hero span{color:#A8C1B4!important}
+h1:after{background:#D6B86A!important}
+.st,.card,.md>div,.person-profile,.person-metric,.person-balance{
+ background:#10291F!important;color:#F0F7F2!important;border-color:#28503F!important;
+ box-shadow:0 5px 18px #04110C55!important
+}
+.st{border-top:3px solid #D6B86A!important}
+.st small,.row small,label,.person-identity small,.person-identity span,.person-metric small,.person-balance small{color:#A8C1B4!important}
+.hd{background:linear-gradient(135deg,#086044,#087F70)!important;color:#F0F7F2!important;border-bottom:3px solid #D6B86A!important}
+.hd .st{background:rgba(8,127,91,.22)!important;color:#F0F7F2!important}
+.hd .st small{color:#C9D6CA!important}
+.btn{background:linear-gradient(135deg,#12A875,#086044)!important;color:#F4FAF5!important;border:1px solid #2BBE8B!important;box-shadow:0 3px 10px #04110C66!important}
+.btn.au{background:linear-gradient(135deg,#D6B86A,#927747)!important;color:#1A211C!important;border-color:#C9AE75!important}
+.btn.l{background:transparent!important;color:#F07878!important;border:0!important;box-shadow:none!important}
+input,select,textarea{background:#0B2119!important;color:#F0F7F2!important;border-color:#35614D!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #D6B86A!important;box-shadow:0 0 0 3px #D6B86A22!important}
+.md{background:rgba(4,13,10,.78)!important}
+.toast{background:#086044!important;color:#F4FAF5!important;border:1px solid #D6B86A!important}
+.av,.person-avatar{background:linear-gradient(135deg,#12A875,#087F70)!important;color:#F1D78D!important;border-color:#D6B86A!important}
+.person-profile{background:linear-gradient(145deg,#123D2C,#0B2C20)!important}
+.person-profile:before{background:linear-gradient(90deg,#12A875,#087F70,#D6B86A,#168B69)!important}
+.person-metric{background:#0B2119!important}
+.person-metric b,.person-identity b{color:#D6B86A!important}
+.person-balance{background:#183A2D!important;color:#F0F7F2!important;border-color:#D6B86A!important}
+.person-balance small{color:#C5C0B4!important}
+.person-balance b,.net-value,.profit-gain,.ok{color:#48D6A0!important}
+.bad,.profit-loss{color:#F07878!important}
+.row{border-bottom-color:#28503F!important}
+.barrel-summary span{background:#0B2119!important;border-color:#28503F!important;color:#F0F7F2!important}
+.barrel-summary b{color:#48D6A0!important}
+.person-history .ledger-table-wrap{background:#0B2119!important;border-color:#28503F!important}
+.person-history .ledger-table th,.person-history .ledger-table td{border-color:#28503F!important;color:#F0F7F2!important}
+.person-history .ledger-table thead th{background:#15533E!important;color:#F1D78D!important}
+.person-history .ledger-table tbody tr:nth-child(even){background:#163A2C!important}
+.person-history .ledger-table tbody tr:hover{background:#1B4936!important}
+#authGate{background:radial-gradient(900px 500px at 80% 0%,rgba(8,127,91,.2),transparent 60%),#071A15!important;color:#F0F7F2!important}
+#authGate .auth-card{background:#10291F!important;border-color:#28503F!important;border-top-color:#D6B86A!important;color:#F0F7F2!important}
+#authGate h1{color:#48D6A0!important}
+#authGate p{color:#A8C1B4!important}
+#authGate .auth-action{background:linear-gradient(135deg,#12A875,#086044)!important;color:#F4FAF5!important}
+#splash{background:radial-gradient(circle at 50% 40%,#087F70,#086044 65%,#071A15)!important}
+#splash img{background:#10291F!important;border:1px solid #D6B86A!important;box-shadow:0 0 50px #D6B86A33!important}
+#splash i{background:linear-gradient(90deg,transparent,#D6B86A,transparent)!important}
+#splash p,.ft{color:#D6B86A!important}
+.sy{background:#15533E!important;color:#F1D78D!important}
+.bt{background:#28503F!important}.bt i{background:linear-gradient(90deg,#12A875,#087F70)!important}
+.person-balance{background:#183A2D!important}
+}
+</style>
+</head><body>'+pages+'</body></html>';
 }
 function applyMainPrintLayout(doc,pageCount,orientation='portrait'){
  const landscape=orientation==='landscape',pageW=landscape?1123:794,pageH=landscape?794:1123,pages=Array.from(doc.querySelectorAll('.main-print-page'));
