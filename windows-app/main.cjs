@@ -15,7 +15,10 @@ function createWindow() {
       sandbox: true
     }
   });
-  win.loadFile(path.join(__dirname, "..", "index.html"));
+  const entry = app.isPackaged
+    ? path.join(process.resourcesPath, "app", "index.html")
+    : path.join(__dirname, "..", "index.html");
+  win.loadFile(entry);
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith("https://")) shell.openExternal(url);
     return { action: "deny" };
