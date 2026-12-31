@@ -62,8 +62,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: npm
-          cache-dependency-path: desktop-app/package-lock.json
+      - name: Prepare desktop app files
+        shell: pwsh
+        run: |
+          Copy-Item index.html desktop-app/index.html
+          if (Test-Path hawary-logo.png) { Copy-Item hawary-logo.png desktop-app/hawary-logo.png }
+          if (Test-Path hwary-colors-dark.css) { Copy-Item hwary-colors-dark.css desktop-app/hwary-colors-dark.css }
+          if (Test-Path service-worker.js) { Copy-Item service-worker.js desktop-app/service-worker.js }
+          if (Test-Path manifest.webmanifest) { Copy-Item manifest.webmanifest desktop-app/manifest.webmanifest }
       - name: Install dependencies
         working-directory: desktop-app
         run: npm install
