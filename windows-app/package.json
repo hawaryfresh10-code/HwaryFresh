@@ -1,0 +1,22 @@
+{
+  "name": "hawary-fresh-desktop",
+  "version": "1.0.0",
+  "description": "Hawary Fresh desktop wrapper",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.hawaryfresh.desktop",
+    "productName": "Hawary Fresh",
+    "directories": { "output": "dist" },
+    "files": ["main.cjs", "preload.cjs", "../index.html", "../*.js", "../*.css", "../icons/**/*", "../hawary-logo.png"],
+    "win": { "target": ["nsis"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
