@@ -1,0 +1,45 @@
+{
+  "name": "hawary-fresh-desktop",
+  "version": "1.0.0",
+  "description": "Hawary Fresh accounting desktop application",
+  "main": "main.js",
+  "author": "Hawary Fresh",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.hawaryfresh.accounting",
+    "productName": "Hawary Fresh",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "hawary-logo.png",
+      "hwary-colors-dark.css",
+      "service-worker.js",
+      "manifest.webmanifest"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
