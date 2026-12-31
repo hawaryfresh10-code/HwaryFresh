@@ -1,0 +1,30 @@
+{
+  "name": "hawaryfresh-desktop",
+  "version": "1.0.0",
+  "description": "Hawary Fresh standalone Windows application",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare:assets": "npm --prefix ../offline-app install && npm --prefix ../offline-app run prepare",
+    "dist": "npm run prepare:assets && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "34.3.0",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "com.hawaryfresh.desktop",
+    "productName": "Hawary Fresh",
+    "directories": { "output": "dist" },
+    "files": ["main.cjs", "preload.cjs"],
+    "extraResources": [
+      { "from": "../offline-app/dist", "to": "app" }
+    ],
+    "win": { "target": ["nsis"] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
