@@ -14,7 +14,7 @@ if(!re.test(html)) throw new Error('Firebase module not found');
 html=html.replace(re,adapter);
 html=html.replace('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','./vendor/html2canvas.min.js');
 html=html.replace('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','./vendor/jspdf.umd.min.js');
-html=html.replace(/<script>\s*\/\* PWA shell:[\s\S]*?<\/script>/i,'');
+html=html.replace(/<script>\s*\/\/ PWA shell:[\s\S]*?<\/script>/i,'');
 html=html.replace(/<link rel="manifest"[^>]*>/i,'');
 html=html.replace('</head>', '<script src="./vendor/html2canvas.min.js"></script><script src="./vendor/jspdf.umd.min.js"></script></head>');
 html=html.replace(/<button id="installApp"[^>]*>[\s\S]*?<\/button>/i,'');
