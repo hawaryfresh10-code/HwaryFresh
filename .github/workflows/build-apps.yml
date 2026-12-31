@@ -1,0 +1,77 @@
+name: Build Hawary Fresh Apps
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - desktop-android-prep
+    paths:
+      - 'index.html'
+      - 'icons/**'
+      - 'windows-app/**'
+      - 'android-app/**'
+      - '.github/workflows/build-apps.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows installer
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: windows-app/package-lock.json
+      - name: Install dependencies
+        working-directory: windows-app
+        run: npm install
+      - name: Build installer
+        working-directory: windows-app
+        run: npm run dist
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: HawaryFresh-Windows-Installer
+          path: windows-app/dist/*.exe
+          if-no-files-found: error
+          retention-days: 14
+
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Package local app files
+        shell: bash
+        run: |
+          mkdir -p android-app/app/src/main/assets/icons
+          cp index.html android-app/app/src/main/assets/index.html
+          cp -R icons/. android-app/app/src/main/assets/icons/
+          if [ -f manifest.webmanifest ]; then cp manifest.webmanifest android-app/app/src/main/assets/; fi
+          if [ -f service-worker.js ]; then cp service-worker.js android-app/app/src/main/assets/; fi
+      - name: Build debug APK
+        working-directory: android-app
+        run: gradle --no-daemon assembleDebug
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: HawaryFresh-Android-APK
+          path: android-app/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
